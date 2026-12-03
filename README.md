@@ -32,7 +32,7 @@ Penelepon --PSTN--> Nomor Twilio --POST /voice--> TwiML ConversationRelay
 | `src/catalog.js` | Muat `data/catalog.json`. |
 | `src/orders.js` | Simpan order ke `data/orders.json` (append JSON array). |
 | `prompts/system-id.txt` | Instruksi sistem LLM Bahasa Indonesia. Dibaca server saat start (bukan hardcode di JS) supaya tes LLM memakai prompt yang sama persis. |
-| `data/catalog.json` | Katalog produk (1 produk; harga **BELUM terverifikasi live** — lihat bawah). |
+| `data/catalog.json` | Katalog produk (1 produk; harga **terverifikasi live 3 Des 2026** — lihat bawah). |
 | `test/mock-relay-client.mjs` | Client WebSocket yang mensimulasikan Twilio (tes `npm test`). |
 | `test/llm-live-proof.mjs` | Bukti model Gemini asli menjawab dengan prompt produksi (`npm run test:live-llm`). |
 
@@ -146,9 +146,9 @@ Baris itu **tidak diucapkan**: server memotongnya dari teks yang dikirim ke Twil
 - `/connect-action`: semua status (`ended`/`completed`/`failed`) dibalas `<Hangup/>` — v1 sederhana, tidak ada transfer ke manusia (`<Dial>` bisa ditambahkan nanti).
 - **Voice tidak di-hardcode**: nama voice `id-ID` spesifik (mis. `id-ID-Standard-A`) belum terverifikasi dari docs Twilio — `voice` dibiarkan kosong supaya provider memakai voice default `id-ID`-nya (ElevenLabs default `1k39YpzqXZn52BgyLyGO` menurut tabel default voice Twilio). Mengisi `voice` yang salah membuat sesi gagal (error 64101/64106). Provider ditulis eksplisit sesuai riset: STT Deepgram `nova-3-general`, TTS ElevenLabs.
 
-## Katalog — BELUM terverifikasi live
+## Katalog — terverifikasi live 3 Des 2026
 
-`data/catalog.json` berisi 1 produk, **Paket Praktik AI Agent — Rp99.000 launching / Rp199.000 normal** (https://lynk.id/apip21021980/p9rlqzwkz0yw), dari catatan toko 24 Nov 2026. **Harga ini BELUM terverifikasi live pada 3 Des 2026**: halaman Lynk.id me-render JS sehingga fetch teks hanya mendapat boilerplate (tanpa nama produk/harga). Verifikasi ulang di `lynk.id/apip21021980` (live browser atau konfirmasi pemilik toko) sebelum demo/submit. Field `_note` di `data/catalog.json` mencatat hal ini.
+`data/catalog.json` berisi 1 produk, **Paket Praktik AI Agent: Aman Free-Mint, Produksi Shorts, Riset Bug Bounty — Rp99.000 launching / Rp199.000 normal** (https://lynk.id/apip21021980/p9rlqzwkz0yw), **terverifikasi live 3 Des 2026 ~16:52 WIB** via live browser (halaman ter-render penuh; toko hanya punya 1 produk). Harga cocok persis dengan catatan toko 24 Nov 2026.
 
 ## Yang belum terverifikasi / tertunda
 
@@ -157,7 +157,7 @@ Baris itu **tidak diucapkan**: server memotongnya dari teks yang dikirim ke Twil
 - [ ] Provider Dahl: **UNTESTED** — belum ada key untuk dites di sini; uji saat deploy dengan key user.
 - [ ] Deploy `wss://` publik (ngrok/Render/Railway): belum dilakukan, langkah di atas generik dan belum dites untuk repo ini.
 - [ ] Tes panggilan nyata (Twilio → server → LLM → TTS): belum dilakukan. Termasuk bukti apakah Conversation Relay jalan di akun trial (docs resmi tidak menyatakan larangan maupun izin eksplisit).
-- [ ] Katalog Lynk.id: harga belum terverifikasi live (lihat atas).
+- [x] Katalog Lynk.id: harga terverifikasi live 3 Des 2026 (lihat atas).
 - [ ] Video demo <3 menit + submit Devpost: belum dibuat (butuh rekaman panggilan nyata + upload YouTube dari HP user).
 
 Riset lengkap: `../CONVERSATION-RELAY-RESEARCH.md`, `../CATALOG-VERIFICATION.md`, `../RESEARCH.md` (di folder `twilio-hackathon`, bukan bagian repo ini).

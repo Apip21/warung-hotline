@@ -1,0 +1,5 @@
+.env
+node_modules/
+data/orders.json
+*.log
+.DS_Store
